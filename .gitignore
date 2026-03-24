@@ -1,0 +1,5 @@
+crop_env/
+__pycache__/
+*.pyc
+*.h5
+*.pkl

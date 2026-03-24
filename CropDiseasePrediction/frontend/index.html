@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 CropDoctor AI - Plant Disease Detection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>CropDoctor AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Detect Crop Diseases with 
+                    <span class="gradient-text">AI Power</span>
+                </h1>
+                <p class="hero-description">
+                    Upload an image of your crop leaves and get instant disease diagnosis 
+                    with professional management recommendations. Protect your harvest with cutting-edge technology.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">92.5%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Diseases</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">Instant</div>
+                        <div class="stat-label">Results</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Upload Crop Image</h3>
+                    </div>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-images upload-icon"></i>
+                            <h4>Drag & Drop Image Here</h4>
+                            <p>Supported: JPG, PNG, JPEG (Max 5MB)</p>
+                            <button class="browse-btn" id="browseBtn">Browse Files</button>
+                        </div>
+                        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.gif,.bmp" hidden>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImage" src="" alt="Preview">
+                        <button class="remove-btn" id="removeBtn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Analyze Button -->
+                    <button class="analyze-btn" id="analyzeBtn" disabled>
+                        <i class="fas fa-search"></i>
+                        Analyze Disease
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Analysis Results</h2>
+            
+            <div class="results-grid">
+                <!-- Image Preview -->
+                <div class="result-card image-card">
+                    <h3>Uploaded Image</h3>
+                    <div class="result-image">
+                        <img id="resultPreview" src="" alt="Analysis Image">
+                    </div>
+                </div>
+
+                <!-- Prediction Results -->
+                <div class="result-card prediction-card">
+                    <h3>Disease Diagnosis</h3>
+                    <div class="prediction-result">
+                        <div class="disease-badge" id="diseaseBadge">
+                            <span class="disease-name" id="diseaseName">Loading...</span>
+                            <span class="confidence" id="confidenceValue">--%</span>
+                        </div>
+                        
+                        <div class="disease-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Crop Type:</span>
+                                <span class="detail-value" id="cropType">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Severity:</span>
+                                <span class="detail-value" id="severityLevel">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Confidence:</span>
+                                <span class="detail-value" id="confidenceLevel">--%</span>
+                            </div>
+                        </div>
+
+                        <div class="health-status" id="healthStatus">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Your plant appears healthy!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Management Advice -->
+            <div class="advice-section">
+                <h3>Management & Treatment Advice</h3>
+                
+                <div class="advice-tabs">
+                    <button class="tab-btn active" data-tab="immediate">Immediate Actions</button>
+                    <button class="tab-btn" data-tab="preventive">Preventive Measures</button>
+                    <button class="tab-btn" data-tab="organic">Organic Treatments</button>
+                    <button class="tab-btn" data-tab="chemical">Chemical Treatments</button>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="immediate-tab">
+                        <ul id="immediateActions" class="advice-list">
+                            <li>Loading recommendations...</li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane" id="preventive-tab">
+                        <ul id="preventiveMeasures" class="advice-list">
+                            <li>Loading recommendations...</li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane" id="organic-tab">
+                        <ul id="organicTreatments" class="advice-list">
+                            <li>Loading recommendations...</li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane" id="chemical-tab">
+                        <ul id="chemicalTreatments" class="advice-list">
+                            <li>Loading recommendations...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn secondary" id="newAnalysisBtn">
+                    <i class="fas fa-redo"></i>
+                    New Analysis
+                </button>
+                <button class="action-btn primary" id="downloadReportBtn">
+                    <i class="fas fa-download"></i>
+                    Download Report
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">1</div>
+                    <h3>Upload Image</h3>
+                    <p>Take a clear photo of your crop leaves and upload it to our system.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">2</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our advanced AI model analyzes the image to detect disease patterns.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">3</div>
+                    <h3>Get Results</h3>
+                    <p>Receive instant diagnosis with detailed management recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Analyzing Image</h3>
+            <p>Our AI is examining your crop image for disease patterns...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CropDoctor AI. Built with ❤️ for farmers worldwide.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
